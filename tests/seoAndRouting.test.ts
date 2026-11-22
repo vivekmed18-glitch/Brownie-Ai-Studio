@@ -19,6 +19,10 @@ describe('SEO, Routing, and Schema Engine', () => {
     assert.strictEqual(getRouteFromPath('/youtube'), 'features');
     assert.strictEqual(getRouteFromPath('/pricing'), 'pricing');
     assert.strictEqual(getRouteFromPath('/unknown-slug'), 'studio');
+    // GitHub Pages base path support
+    assert.strictEqual(getRouteFromPath('/Brownie-Ai-Studio/'), 'studio');
+    assert.strictEqual(getRouteFromPath('/Brownie-Ai-Studio/styles'), 'styles');
+    assert.strictEqual(getRouteFromPath('/Brownie-Ai-Studio/pricing'), 'pricing');
   });
 
   it('should map PageRoutes back to exact slugs', () => {

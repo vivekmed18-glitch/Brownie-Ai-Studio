@@ -2,7 +2,9 @@ import { PageRoute, PageSlug, PAGE_METADATA_MAP } from '../types/routes';
 import { updateSeoForRoute } from './seoManager';
 
 export function getRouteFromPath(pathname: string): PageRoute {
-  const clean = pathname.toLowerCase().replace(/\/$/, '') || '/';
+  // Normalize and strip GitHub Pages repository subpath if present
+  const withoutGhPages = pathname.replace(/^\/Brownie-Ai-Studio\/?/i, '/');
+  const clean = withoutGhPages.toLowerCase().replace(/\/$/, '') || '/';
   if (clean === '/styles') return 'styles';
   if (clean === '/features' || clean === '/tools' || clean === '/youtube') return 'features';
   if (clean === '/pricing' || clean === '/about' || clean === '/contact') return 'pricing';
@@ -15,7 +17,10 @@ export function getPathFromRoute(route: PageRoute): PageSlug {
 
 export function navigateToRoute(route: PageRoute, replace: boolean = false): void {
   if (typeof window === 'undefined') return;
-  const path = getPathFromRoute(route);
+  const isGhPages = window.location.pathname.toLowerCase().startsWith('/brownie-ai-studio');
+  const basePath = isGhPages ? '/Brownie-Ai-Studio' : '';
+  const slug = getPathFromRoute(route);
+  const path = slug === '/' ? (basePath || '/') : `${basePath}${slug}`;
   if (window.location.pathname !== path) {
     if (replace) {
       window.history.replaceState({ route }, '', path);

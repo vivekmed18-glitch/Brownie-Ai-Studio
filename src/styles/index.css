@@ -2,41 +2,227 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   BROWNIE-AI STUDIO MULTI-THEME ENGINE
+   ===================================================================== */
+
+/* 🍒 1. BLACK CHERRY (Default) */
+:root, :root.theme-black-cherry, html.theme-black-cherry, body.theme-black-cherry {
+  --bg-primary: #430D1C;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #561024 0%, #430D1C 55%, #300813 100%);
+  --bg-card: #320A15;
+  --bg-elevated: #270610;
+  --bg-surface: #1E040B;
+  --bg-header: rgba(50, 10, 21, 0.95);
+  --border-subtle: rgba(255, 240, 213, 0.16);
+  --border-bright: #FF493D;
+  --text-primary: #FFF0D5;
+  --text-muted: #E6D2B7;
+  --text-subtle: #C2AE93;
+  --accent-color: #FF493D;
+  --accent-hover: #E63B2F;
+  --accent-glow: rgba(255, 73, 61, 0.4);
+  --accent-subtle: rgba(255, 73, 61, 0.16);
+  --btn-text: #FFF0D5;
+  --selection-bg: #FF493D;
+  --selection-text: #FFF0D5;
+}
+
+/* 🏛️ 2. SOVEREIGN GOLD */
+:root.theme-sovereign-gold, html.theme-sovereign-gold, body.theme-sovereign-gold {
+  --bg-primary: #0B0D13;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #1A1E29 0%, #0B0D13 55%, #050608 100%);
+  --bg-card: #151922;
+  --bg-elevated: #0E121A;
+  --bg-surface: #090B10;
+  --bg-header: rgba(14, 18, 26, 0.95);
+  --border-subtle: rgba(243, 244, 246, 0.16);
+  --border-bright: #F59E0B;
+  --text-primary: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --text-subtle: #6B7280;
+  --accent-color: #F59E0B;
+  --accent-hover: #D97706;
+  --accent-glow: rgba(245, 158, 11, 0.4);
+  --accent-subtle: rgba(245, 158, 11, 0.16);
+  --btn-text: #0B0D13;
+  --selection-bg: #F59E0B;
+  --selection-text: #0B0D13;
+}
+
+/* ⚡ 3. PHOSPHOR MATRIX */
+:root.theme-phosphor-matrix, html.theme-phosphor-matrix, body.theme-phosphor-matrix {
+  --bg-primary: #05080E;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #081C14 0%, #05080E 55%, #020406 100%);
+  --bg-card: #0A1319;
+  --bg-elevated: #070E12;
+  --bg-surface: #030608;
+  --bg-header: rgba(7, 14, 18, 0.95);
+  --border-subtle: rgba(224, 242, 254, 0.16);
+  --border-bright: #00FF9D;
+  --text-primary: #E0F2FE;
+  --text-muted: #94A3B8;
+  --text-subtle: #64748B;
+  --accent-color: #00FF9D;
+  --accent-hover: #00D684;
+  --accent-glow: rgba(0, 255, 157, 0.4);
+  --accent-subtle: rgba(0, 255, 157, 0.16);
+  --btn-text: #05080E;
+  --selection-bg: #00FF9D;
+  --selection-text: #05080E;
+}
+
+/* 🌊 4. CITADEL OCEAN */
+:root.theme-citadel-ocean, html.theme-citadel-ocean, body.theme-citadel-ocean {
+  --bg-primary: #080E1A;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #0F233D 0%, #080E1A 55%, #04070D 100%);
+  --bg-card: #0F1B2E;
+  --bg-elevated: #0A1322;
+  --bg-surface: #050912;
+  --bg-header: rgba(10, 19, 34, 0.95);
+  --border-subtle: rgba(226, 232, 240, 0.16);
+  --border-bright: #00F2FE;
+  --text-primary: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-subtle: #64748B;
+  --accent-color: #00F2FE;
+  --accent-hover: #00C2CB;
+  --accent-glow: rgba(0, 242, 254, 0.4);
+  --accent-subtle: rgba(0, 242, 254, 0.16);
+  --btn-text: #080E1A;
+  --selection-bg: #00F2FE;
+  --selection-text: #080E1A;
+}
+
+/* ☕ 5. ESPRESSO & CREAM */
+:root.theme-espresso-cream, html.theme-espresso-cream, body.theme-espresso-cream {
+  --bg-primary: #161210;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #2A1F1A 0%, #161210 55%, #0D0A08 100%);
+  --bg-card: #241D1A;
+  --bg-elevated: #1A1513;
+  --bg-surface: #110E0C;
+  --bg-header: rgba(26, 21, 19, 0.95);
+  --border-subtle: rgba(247, 239, 229, 0.16);
+  --border-bright: #FF6B4A;
+  --text-primary: #F7EFE5;
+  --text-muted: #D6C5B5;
+  --text-subtle: #A89584;
+  --accent-color: #FF6B4A;
+  --accent-hover: #E55635;
+  --accent-glow: rgba(255, 107, 74, 0.4);
+  --accent-subtle: rgba(255, 107, 74, 0.16);
+  --btn-text: #FFFFFF;
+  --selection-bg: #FF6B4A;
+  --selection-text: #161210;
+}
+
+/* ⚡ 6. DEEP BLUE & ELECTRIC YELLOW */
+:root.theme-deep-blue, html.theme-deep-blue, body.theme-deep-blue {
+  --bg-primary: #07518A;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #0B65AB 0%, #07518A 55%, #053D68 100%);
+  --bg-card: #053A63;
+  --bg-elevated: #042D4E;
+  --bg-surface: #03233D;
+  --bg-header: rgba(5, 53, 91, 0.95);
+  --border-subtle: rgba(255, 240, 213, 0.18);
+  --border-bright: #F5E500;
+  --text-primary: #FFF0D5;
+  --text-muted: #E6D4B5;
+  --text-subtle: #C4B598;
+  --accent-color: #F5E500;
+  --accent-hover: #FFE600;
+  --accent-glow: rgba(245, 229, 0, 0.45);
+  --accent-subtle: rgba(245, 229, 0, 0.18);
+  --btn-text: #07518A;
+  --selection-bg: #F5E500;
+  --selection-text: #07518A;
+}
+
 @layer base {
-  body {
-    background-color: #0A0A0B;
-    color: #F4F4F5;
+  html, body {
+    background-color: var(--bg-primary);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     letter-spacing: -0.01em;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
   }
 }
 
-/* Engineered Glass Surface Card Utility */
-.glass-panel {
-  background-color: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+/* Dynamic Glass Card & Elevated Surfaces */
+.glass-panel,
+div[class*="bg-[#053A63]"],
+div[class*="bg-[#121419]"] {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35) !important;
 }
 
-.glass-elevated {
-  background-color: #1C1C1F;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+.glass-elevated,
+div[class*="bg-[#042D4E]"],
+div[class*="bg-[#042845]"],
+nav[class*="bg-[#042845]"] {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-subtle) !important;
 }
 
-/* Primary Machined CTA Glow Button */
-.cta-glow-button {
-  background-color: #F59E0B;
-  color: #000000;
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-  box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
-  transition: all 120ms ease;
+header {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-subtle) !important;
 }
 
-.cta-glow-button:hover {
-  filter: brightness(1.1);
-  box-shadow: 0 0 32px rgba(245, 158, 11, 0.4);
+/* Machined CTA Glow Button */
+.cta-glow-button,
+button[class*="bg-[#F5E500]"],
+button[class*="bg-amber-500"] {
+  background-color: var(--accent-color) !important;
+  color: var(--btn-text) !important;
+  border-color: var(--border-bright) !important;
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+  transition: all 150ms ease;
+}
+
+.cta-glow-button:hover,
+button[class*="bg-[#F5E500]"]:hover,
+button[class*="bg-amber-500"]:hover {
+  background-color: var(--accent-hover) !important;
+  box-shadow: 0 0 28px var(--accent-glow) !important;
+}
+
+/* Active navigation pill & buttons */
+nav button[class*="bg-[#F5E500]"] {
+  background-color: var(--accent-color) !important;
+  color: var(--btn-text) !important;
+  box-shadow: 0 2px 10px var(--accent-glow) !important;
+}
+
+/* Theme Select Dropdown */
+.theme-selector-pill {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease;
+}
+.theme-selector-pill:hover,
+.theme-selector-pill:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}
+.theme-selector-pill option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
 }
 
 /* Word Chip Active Playback Sweep Line */
@@ -64,19 +250,19 @@
 
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0B;
+  background: var(--bg-elevated);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-subtle);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--accent-color);
 }

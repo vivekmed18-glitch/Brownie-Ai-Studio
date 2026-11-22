@@ -7,27 +7,48 @@ export default {
   theme: {
     extend: {
       colors: {
+        deepblue: {
+          DEFAULT: '#07518A',
+          bg: '#07518A',
+          card: '#053A63',
+          surface: '#064271',
+          elevated: '#042D4E',
+          hover: '#095F9E',
+          border: 'rgba(255, 240, 213, 0.15)',
+        },
+        creme: {
+          DEFAULT: '#FFF0D5',
+          heading: '#FFF0D5',
+          light: '#FFF8EB',
+          muted: '#E6D4B5',
+        },
+        electric: {
+          DEFAULT: '#F5E500',
+          yellow: '#F5E500',
+          glow: 'rgba(245, 229, 0, 0.45)',
+          hover: '#FFE600',
+        },
         brownie: {
-          50: '#fffbe1',
-          100: '#fff5b8',
-          200: '#ffe685',
-          300: '#ffd048',
-          400: '#ffb71b',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
-          950: '#451a03',
+          50: '#FFF8EB',
+          100: '#FFF0D5',
+          200: '#FDF099',
+          300: '#FBE84D',
+          400: '#F8E61A',
+          500: '#F5E500', // Electric Yellow
+          600: '#D9CA00',
+          700: '#B8AB00',
+          800: '#8A8000',
+          900: '#5C5500',
+          950: '#332F00',
         },
         studio: {
-          bg: '#0A0A0B',
-          card: '#141416',
-          elevated: '#1C1C1F',
-          border: 'rgba(255,255,255,0.06)',
-          hover: '#242428',
-          ink: '#F4F4F5',
-          muted: '#8E8E93'
+          bg: '#07518A', // Deep Blue
+          card: '#053A63',
+          elevated: '#042D4E',
+          border: 'rgba(255, 240, 213, 0.15)',
+          hover: '#095F9E',
+          ink: '#FFF0D5', // Warm Crème
+          muted: '#B0CDE5'
         }
       }
     },

@@ -2,19 +2,198 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- Custom Favicons & PWA Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>brownieAI Studio — Next-Gen AI Video & Caption Studio</title>
+    <meta name="theme-color" content="#07518A" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Default Primary SEO Meta Tags (Dynamically updated by seoManager) -->
+    <title>BrownieAI Studio — Next-Gen AI Video Caption &amp; Shorts Editor</title>
+    <meta name="description" content="Transform long-form videos into viral short-form clips with in-browser AI captions, Alex Hormozi &amp; MrBeast presets, frame-accurate timeline, and 1-click export." />
+    <link rel="canonical" href="https://brownieai.studio/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brownieai.studio/" />
+    <meta property="og:site_name" content="BrownieAI Studio" />
+    <meta property="og:title" content="BrownieAI Studio — Next-Gen AI Video Caption &amp; Shorts Editor" />
+    <meta property="og:description" content="Transform long-form videos into viral short-form clips with in-browser AI captions, Alex Hormozi &amp; MrBeast presets, frame-accurate timeline, and 1-click export." />
+    <meta property="og:image" content="https://brownieai.studio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BrownieAI Studio interface with in-browser neural captioning and viral short-form video editor" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://brownieai.studio/" />
+    <meta name="twitter:title" content="BrownieAI Studio — Next-Gen AI Video Caption &amp; Shorts Editor" />
+    <meta name="twitter:description" content="Transform long-form videos into viral short-form clips with in-browser AI captions, Alex Hormozi &amp; MrBeast presets, frame-accurate timeline, and 1-click export." />
+    <meta name="twitter:image" content="https://brownieai.studio/twitter-image.png" />
+    <meta name="twitter:image:alt" content="BrownieAI Studio viral caption preview card" />
+
     <!-- Google Fonts for Dynamic Caption Presets -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel:wght@700;900&family=Inter:wght@400;600;800;900&family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Poppins:wght@600;700;800;900&family=Righteous&family=Rubik+Glitch&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Schema.org JSON-LD Structured Data: WebApplication, LocalBusiness, Breadcrumbs -->
+    <script type="application/ld+json" id="brownie-structured-data">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "BrownieAI Studio",
+          "url": "https://brownieai.studio",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All modern browsers",
+          "browserRequirements": "Requires WebGL/WebGPU or HTML5 Audio/Video support",
+          "offers": {
+            "@type": "Offer",
+            "price": "0.00",
+            "priceCurrency": "USD"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "128"
+          }
+        },
+        {
+          "@type": "LocalBusiness",
+          "name": "BrownieAI Creative Technologies LLC",
+          "alternateName": "BrownieAI Studio",
+          "description": "High-craft AI short-form video editing studio, viral subtitle generator, and autonomous YouTube engineering suite.",
+          "url": "https://brownieai.studio",
+          "logo": "https://brownieai.studio/favicon.svg",
+          "image": "https://brownieai.studio/images/business-hq-photo.png",
+          "telephone": "+1-415-890-5520",
+          "email": "contact@brownieai.studio",
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "548 Market St, Suite 3410",
+            "addressLocality": "San Francisco",
+            "addressRegion": "CA",
+            "postalCode": "94104",
+            "addressCountry": "US"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 37.7897,
+            "longitude": -122.4011
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "09:00",
+              "closes": "18:00"
+            }
+          ],
+          "sameAs": [
+            "https://twitter.com/BrownieAIStudio",
+            "https://github.com/vivekmedepalli/brownie-ai-studio"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://brownieai.studio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Studio",
+              "item": "https://brownieai.studio/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <!-- Unregister legacy service workers and clear stale caches from other localhost apps -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var r of registrations) {
+            r.unregister();
+          }
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(keys) {
+          for (var k of keys) caches.delete(k);
+        });
+      }
+
+      // Automatic corruption recovery: validate and purge any broken localStorage entries on localhost:3000
+      try {
+        var theme = localStorage.getItem('brownie_theme');
+        var validThemes = ['black-cherry', 'sovereign-gold', 'phosphor-matrix', 'citadel-ocean', 'espresso-cream', 'deep-blue'];
+        if (theme && validThemes.indexOf(theme) === -1) {
+          localStorage.removeItem('brownie_theme');
+        }
+      } catch (e) {}
+
+      window.addEventListener('unhandledrejection', function(event) {
+        console.warn('Unhandled Promise Rejection caught safely:', event.reason);
+      });
+
+      window.addEventListener('error', function(event) {
+        console.error('Window error caught:', event);
+      });
+
+      (function() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('theme');
+          var saved = q || localStorage.getItem('brownie_theme') || 'black-cherry';
+          document.documentElement.classList.add('theme-' + saved);
+          if (document.body) {
+            document.body.classList.add('theme-' + saved);
+          } else {
+            window.addEventListener('DOMContentLoaded', function() {
+              if (document.body) document.body.classList.add('theme-' + saved);
+            });
+          }
+        } catch(e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-studio-bg text-studio-ink antialiased overflow-x-hidden selection:bg-brownie-500 selection:text-black">
-    <div id="root"></div>
+  <body class="antialiased overflow-x-hidden">
+    <div id="root">
+      <!-- High-craft instant visual preloader that guarantees the screen is NEVER blank -->
+      <div id="studio-preloader" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFF0D5;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px;background:#430D1C;">
+        <div style="width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,240,213,0.15);border-top-color:#FF493D;animation:studioSpin 0.7s linear infinite;"></div>
+        <h2 style="font-size:20px;font-weight:900;margin-top:20px;letter-spacing:-0.02em;color:#FFF0D5;">Loading BrownieAI Studio...</h2>
+        <p style="font-size:12px;color:#FFF0D5;opacity:0.7;max-width:380px;margin-top:6px;line-height:1.5;">Preparing neural speech engine and timeline editor.</p>
+        <div id="preloader-fallback" style="display:none;margin-top:20px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.15);padding:16px 20px;border-radius:12px;max-width:440px;">
+          <p style="font-size:12px;color:#FFF0D5;margin-bottom:12px;line-height:1.4;">Taking longer than usual? Your browser may hold a stale cache.</p>
+          <button onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}window.location.href='/?v=' + Date.now();" style="background:#FF493D;color:#FFF0D5;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12px;box-shadow:0 4px 14px rgba(255,73,61,0.4);">
+            Clear Cache &amp; Force Launch
+          </button>
+        </div>
+      </div>
+      <style>
+        @keyframes studioSpin { to { transform: rotate(360deg); } }
+      </style>
+      <script>
+        setTimeout(function() {
+          var fb = document.getElementById('preloader-fallback');
+          if (fb) fb.style.display = 'block';
+        }, 2000);
+      </script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

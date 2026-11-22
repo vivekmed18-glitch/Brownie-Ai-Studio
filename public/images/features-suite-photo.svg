@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="featBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0C0F"/>
+      <stop offset="100%" stop-color="#181512"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#featBg)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="40" y="55" font-family="sans-serif" font-size="24" font-weight="900" fill="#FFFFFF">Autonomous YouTube Studio &amp; AI Video Suite</text>
+  <text x="40" y="85" font-family="sans-serif" font-size="14" fill="#A1A1AA">11 autonomous agent skills combined into one high-leverage production pipeline</text>
+
+  <!-- Feature Grid -->
+  <g transform="translate(40, 115)">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="225" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="20" y="35" font-family="sans-serif" font-size="22">🎯</text>
+    <text x="20" y="65" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Viral Hook AI</text>
+    <text x="20" y="90" font-family="sans-serif" font-size="12" fill="#A1A1AA">21-formula script evaluation &amp; scoring with curiosity, stakes, and brevity bars.</text>
+    <rect x="20" y="125" width="80" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="27" y="139" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-script</text>
+
+    <!-- Card 2 -->
+    <rect x="245" y="0" width="225" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="265" y="35" font-family="sans-serif" font-size="22">📦</text>
+    <text x="265" y="65" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Packaging &amp; CTR</text>
+    <text x="265" y="90" font-family="sans-serif" font-size="12" fill="#A1A1AA">Title truncation verification for mobile (40ch) &amp; 3-word high-contrast thumbnail brief.</text>
+    <rect x="265" y="125" width="90" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="272" y="139" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-package</text>
+
+    <!-- Card 3 -->
+    <rect x="490" y="0" width="230" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="510" y="35" font-family="sans-serif" font-size="22">📱</text>
+    <text x="510" y="65" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Vertical Shorts</text>
+    <text x="510" y="90" font-family="sans-serif" font-size="12" fill="#A1A1AA">Seamless audio looping points and 9:16 safe-zone UI overlays for TikTok &amp; Reels.</text>
+    <rect x="510" y="125" width="85" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="517" y="139" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-shorts</text>
+
+    <!-- Card 4 -->
+    <rect x="0" y="180" width="225" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="20" y="215" font-family="sans-serif" font-size="22">✂️</text>
+    <text x="20" y="245" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Silence Remover</text>
+    <text x="20" y="270" font-family="sans-serif" font-size="12" fill="#A1A1AA">Automatic jump-cut detection skipping dead air &gt;0.6s without rendering overhead.</text>
+    <rect x="20" y="305" width="75" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="27" y="319" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-edit</text>
+
+    <!-- Card 5 -->
+    <rect x="245" y="180" width="225" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="265" y="215" font-family="sans-serif" font-size="22">📈</text>
+    <text x="265" y="245" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Retention Safeguards</text>
+    <text x="265" y="270" font-family="sans-serif" font-size="12" fill="#A1A1AA">0:15 drop-off turn verification and 45-second visual pattern interrupt reminders.</text>
+    <rect x="265" y="305" width="95" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="272" y="319" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-retention</text>
+
+    <!-- Card 6 -->
+    <rect x="490" y="180" width="230" height="160" rx="14" fill="#141418" stroke="rgba(245,158,11,0.2)"/>
+    <text x="510" y="215" font-family="sans-serif" font-size="22">🌐</text>
+    <text x="510" y="245" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Multi-Language Sync</text>
+    <text x="510" y="270" font-family="sans-serif" font-size="12" fill="#A1A1AA">Instant 1-click translation to Spanish, French, German, Hindi, and Portuguese.</text>
+    <rect x="510" y="305" width="70" height="20" rx="6" fill="rgba(245,158,11,0.15)"/>
+    <text x="517" y="319" font-family="sans-serif" font-size="10" font-weight="bold" fill="#F59E0B">yt-seo</text>
+  </g>
+</svg>

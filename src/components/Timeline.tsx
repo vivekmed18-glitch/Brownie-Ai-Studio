@@ -1,6 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useMemo, useEffect } from 'react';
 import { Word } from '../types/studio';
-import { Scissors, Play, Pause, ZoomIn, ZoomOut, Volume2, Plus, Type, Music, Smile, Layers, Clock, ShieldAlert } from 'lucide-react';
+import { Scissors, Play, Pause, Music, Layers, Clock, Sparkles, Flame, Zap, Check } from 'lucide-react';
+import { detectViralHookClips, SuggestedHookClip } from '../services/hookDetector';
+import { detectSilentPauses, removeSilentPauses, SilentPause } from '../services/silenceRemover';
 
 interface TimelineProps {
   words: Word[];
@@ -11,6 +13,7 @@ interface TimelineProps {
   onTogglePlay: () => void;
   onTrimVideo?: (startTime: number, endTime: number) => void;
   onUpdateWordTiming?: (id: string, start: number, end: number) => void;
+  onWordsChange?: (words: Word[]) => void;
 }
 
 export const Timeline: React.FC<TimelineProps> = ({
@@ -21,16 +24,64 @@ export const Timeline: React.FC<TimelineProps> = ({
   onTimeSeek,
   onTogglePlay,
   onTrimVideo,
-  onUpdateWordTiming
+  onUpdateWordTiming,
+  onWordsChange
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Trim handle bounds (seconds)
   const [trimStart, setTrimStart] = useState<number>(0);
   const [trimEnd, setTrimEnd] = useState<number>(duration || 10);
-  const [zoomLevel, setZoomLevel] = useState<number>(1); // 1x to 3x timeline zoom
+  const [isPreviewingCut, setIsPreviewingCut] = useState<boolean>(false);
+  const [aiHookClips, setAiHookClips] = useState<SuggestedHookClip[]>([]);
+  const [showAiModal, setShowAiModal] = useState<boolean>(false);
+  const [showSilenceModal, setShowSilenceModal] = useState<boolean>(false);
+  const [silenceSuccessMsg, setSilenceSuccessMsg] = useState<string | null>(null);
 
   const effectiveDuration = Math.max(duration || 10, words.length > 0 ? words[words.length - 1].end + 1 : 10);
+
+  // Monitor preview cut playback and automatically pause at trimEnd
+  useEffect(() => {
+    if (isPreviewingCut && isPlaying && currentTime >= trimEnd) {
+      onTogglePlay();
+      setIsPreviewingCut(false);
+    }
+  }, [currentTime, isPlaying, isPreviewingCut, trimEnd, onTogglePlay]);
+
+  const handlePreviewCutClip = () => {
+    onTimeSeek(trimStart);
+    setIsPreviewingCut(true);
+    if (!isPlaying) {
+      onTogglePlay();
+    }
+  };
+
+  // Detect silent dead-air gaps between words (>0.6s)
+  const silentPauses = useMemo(() => detectSilentPauses(words, 0.6), [words]);
+  const totalSilenceTime = useMemo(
+    () => silentPauses.reduce((acc, p) => acc + Math.max(0, p.duration - 0.12), 0),
+    [silentPauses]
+  );
+
+  // 1-Click Remove All Dead Air Hesitations
+  const handleRemoveDeadAir = () => {
+    if (!onWordsChange || words.length === 0) return;
+    const result = removeSilentPauses(words, undefined, 0.12);
+    onWordsChange(result.newWords);
+    setSilenceSuccessMsg(`Cut ${result.pausesRemovedCount} dead pauses (-${result.totalTimeSaved}s total)!`);
+    setTimeout(() => {
+      setSilenceSuccessMsg(null);
+      setShowSilenceModal(false);
+    }, 1800);
+  };
+
+  // Run local AI Hook Detection
+  const handleAutoFindHooks = () => {
+    const hooks = detectViralHookClips(words, effectiveDuration);
+    setAiHookClips(hooks);
+    setShowAiModal(true);
+  };
+
 
   // Tile caption words across full video duration if words end early
   const displayWords = React.useMemo(() => {
@@ -116,6 +167,22 @@ export const Timeline: React.FC<TimelineProps> = ({
             {isPlaying ? 'Pause' : 'Play'}
           </button>
 
+          <button
+            onClick={handleAutoFindHooks}
+            className="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-bold px-3 py-1 rounded-lg transition-all shadow-sm flex-shrink-0"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" /> Auto-Find Viral Hooks
+          </button>
+
+          <button
+            onClick={() => setShowSilenceModal(true)}
+            className="flex items-center gap-1.5 bg-white/5 hover:bg-white/10 text-white/80 border border-white/10 font-semibold px-3 py-1 rounded-lg transition-all shadow-sm flex-shrink-0"
+            title="Detect and remove awkward silent pauses and hesitations"
+          >
+            <Scissors className="h-3.5 w-3.5 text-amber-400" />
+            <span>Cut Dead Air {totalSilenceTime > 0 ? `(-${totalSilenceTime.toFixed(1)}s)` : ''}</span>
+          </button>
+
           <span className="hidden sm:inline w-[1px] h-4 bg-white/10 mx-0.5" />
 
           {/* Quick Clip Presets */}
@@ -184,6 +251,22 @@ export const Timeline: React.FC<TimelineProps> = ({
 
           {/* Track 1: Subtitle / Word Caption Chips Track */}
           <div className="absolute top-2 inset-x-0 h-10 px-2 flex items-center pointer-events-none">
+            {/* Silent Dead-Air Gaps Markers */}
+            {silentPauses.map((pause) => {
+              const leftPct = (pause.start / effectiveDuration) * 100;
+              const widthPct = Math.max(1.2, ((pause.end - pause.start) / effectiveDuration) * 100);
+              return (
+                <div
+                  key={pause.id}
+                  className="absolute h-7 rounded bg-rose-500/20 border border-dashed border-rose-500/40 flex items-center justify-center text-[9px] font-mono text-rose-300 z-0 pointer-events-none"
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                  title={`Dead-air gap: ${pause.duration}s between "${pause.prevWord}" and "${pause.nextWord}"`}
+                >
+                  <span className="scale-75 text-[8px] whitespace-nowrap opacity-80">✂️ {pause.duration}s</span>
+                </div>
+              );
+            })}
+
             {displayWords.map((w) => {
               const leftPct = (w.start / effectiveDuration) * 100;
               const widthPct = Math.max(3, ((w.end - w.start) / effectiveDuration) * 100);
@@ -274,10 +357,16 @@ export const Timeline: React.FC<TimelineProps> = ({
           </div>
 
           <button
-            onClick={() => onTimeSeek(trimStart)}
-            className="flex items-center gap-1 bg-white/5 hover:bg-white/10 text-white/80 border border-white/10 text-xs font-semibold px-3 py-1 rounded-lg transition-colors"
+            onClick={handlePreviewCutClip}
+            className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg transition-all border ${
+              isPreviewingCut && isPlaying
+                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold shadow-sm'
+                : 'bg-white/5 hover:bg-white/10 text-white/80 border-white/10'
+            }`}
+            title="Play exclusively within the active cut bounds (trimStart to trimEnd)"
           >
-            Preview Cut Clip
+            <Play className={`h-3 w-3 ${isPreviewingCut && isPlaying ? 'fill-amber-300' : 'fill-white/80'}`} />
+            <span>{isPreviewingCut && isPlaying ? 'Playing Cut...' : 'Preview Cut'}</span>
           </button>
 
           <button
@@ -291,6 +380,170 @@ export const Timeline: React.FC<TimelineProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Local AI Viral Hook Clips Picker Modal */}
+      {showAiModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0c0c10] border border-amber-500/30 rounded-2xl p-6 max-w-xl w-full space-y-4 shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2">
+                <Flame className="h-5 w-5 text-amber-400" />
+                <h3 className="font-bold text-white text-base">AI Auto-Detected Viral Hooks</h3>
+              </div>
+              <button
+                onClick={() => setShowAiModal(false)}
+                className="text-white/40 hover:text-white text-sm font-mono px-2 py-1 rounded hover:bg-white/10"
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            {words.length === 0 ? (
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200">
+                <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
+                <div>
+                  <p className="font-semibold text-amber-300">
+                    Showing narrative chapter hooks across {formatTime(effectiveDuration)}
+                  </p>
+                  <p className="text-[11px] text-white/60 mt-0.5">
+                    Click any segment below to load cut bounds, or generate captions via Whisper AI for word-by-word viral speech scoring.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-white/60">
+                Found {aiHookClips.length} high-engagement viral segments across {formatTime(effectiveDuration)}. Click any segment to load cut bounds:
+              </p>
+            )}
+
+            <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              {aiHookClips.map((clip) => (
+                <div
+                  key={clip.id}
+                  onClick={() => {
+                    handleApplyPresetTrim(clip.start, clip.end);
+                    setShowAiModal(false);
+                  }}
+                  className="bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-500/40 rounded-xl p-3 cursor-pointer transition-all space-y-1 group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white text-xs group-hover:text-amber-300">{clip.title}</span>
+                    <span className="text-[11px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                      Score {clip.score}/100
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-white/50">
+                    <span>Range: {formatTime(clip.start)} - {formatTime(clip.end)} ({clip.duration}s clip)</span>
+                    <span className="text-white/40">{clip.reason}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                onClick={() => setShowAiModal(false)}
+                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2 rounded-xl transition-colors"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Silence & Dead-Air Remover Modal */}
+      {showSilenceModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0c0c10] border border-rose-500/30 rounded-2xl p-6 max-w-xl w-full space-y-4 shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2">
+                <Scissors className="h-5 w-5 text-rose-400" />
+                <h3 className="font-bold text-white text-base">Silence & Dead-Air Auto-Remover</h3>
+              </div>
+              <button
+                onClick={() => setShowSilenceModal(false)}
+                className="text-white/40 hover:text-white text-sm font-mono px-2 py-1 rounded hover:bg-white/10"
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            {silenceSuccessMsg ? (
+              <div className="flex items-center gap-2 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 font-semibold animate-in fade-in">
+                <Check className="h-4 w-4 text-emerald-400" />
+                <span>{silenceSuccessMsg}</span>
+              </div>
+            ) : silentPauses.length === 0 ? (
+              <div className="flex items-center gap-2.5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <div>
+                  <p className="font-semibold text-emerald-300">No awkward pauses found!</p>
+                  <p className="text-[11px] text-white/60 mt-0.5">
+                    Your speech cadence is already tight and rapid-fire (no gaps &gt; 0.6s).
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-200">
+                  <div>
+                    <p className="font-bold text-rose-300">
+                      ⚡ Detected {silentPauses.length} silent hesitations ({totalSilenceTime.toFixed(1)}s dead air)
+                    </p>
+                    <p className="text-[11px] text-white/60 mt-0.5">
+                      Pauses &gt; 0.6s cause viewers to swipe away. Tighten them to 0.12s for dynamic TikTok/Reels pacing.
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleRemoveDeadAir}
+                    className="flex items-center gap-1.5 bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-all shadow-md shadow-rose-500/20 shrink-0 ml-2"
+                  >
+                    <Scissors className="h-3.5 w-3.5" /> Remove All (-{totalSilenceTime.toFixed(1)}s)
+                  </button>
+                </div>
+
+                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  {silentPauses.map((p, idx) => (
+                    <div
+                      key={p.id}
+                      onClick={() => {
+                        onTimeSeek(p.start);
+                        setShowSilenceModal(false);
+                      }}
+                      className="bg-white/5 hover:bg-rose-500/10 border border-white/10 hover:border-rose-500/30 rounded-xl p-2.5 cursor-pointer transition-all flex items-center justify-between text-xs group"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[11px] text-white/40">#{idx + 1}</span>
+                        <div>
+                          <span className="text-white/80 font-medium">"{p.prevWord}"</span>
+                          <span className="text-rose-400 mx-1.5 font-mono font-bold">... [ {p.duration}s silence ] ...</span>
+                          <span className="text-white/80 font-medium">"{p.nextWord}"</span>
+                        </div>
+                      </div>
+                      <span className="font-mono text-[10px] text-white/50 bg-black/40 px-2 py-0.5 rounded border border-white/5">
+                        {formatTime(p.start)} - {formatTime(p.end)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="pt-2 flex justify-between items-center border-t border-white/10">
+              <span className="text-[11px] text-white/40">
+                Tip: You can also toggle <strong>[ ⚡ Jump-Cut: ON ]</strong> in the player to skip pauses live!
+              </span>
+              <button
+                onClick={() => setShowSilenceModal(false)}
+                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2 rounded-xl transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

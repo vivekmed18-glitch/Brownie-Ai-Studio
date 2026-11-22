@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="stylesBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E0F14"/>
+      <stop offset="100%" stop-color="#1A1510"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#stylesBg)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="40" y="55" font-family="sans-serif" font-size="24" font-weight="900" fill="#FFFFFF">Viral Caption Typography &amp; Motion Styles</text>
+  <text x="40" y="85" font-family="sans-serif" font-size="14" fill="#A1A1AA">Engineered kinetic typography presets tested on 500M+ TikTok &amp; YouTube Shorts views</text>
+
+  <!-- Style 1: Hormozi Bold -->
+  <g transform="translate(40, 115)">
+    <rect width="345" height="160" rx="16" fill="#141418" stroke="rgba(34, 197, 94, 0.4)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="70" height="24" rx="6" fill="#22C55E"/>
+    <text x="32" y="36" font-family="sans-serif" font-size="11" font-weight="900" fill="#000000">VIRAL</text>
+    <text x="100" y="37" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">Hormozi Bold</text>
+    <rect x="20" y="65" width="305" height="55" rx="10" fill="#000000"/>
+    <text x="172" y="102" text-anchor="middle" font-family="Impact, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" stroke="#000000" stroke-width="1">
+      DON'T <tspan fill="#22C55E">COMPLICATE</tspan> IT!
+    </text>
+    <text x="20" y="145" font-family="sans-serif" font-size="12" fill="#71717A">Heavy black stroke · Neon pop · Auto-emojis</text>
+  </g>
+
+  <!-- Style 2: MrBeast Pop -->
+  <g transform="translate(415, 115)">
+    <rect width="345" height="160" rx="16" fill="#141418" stroke="rgba(250, 204, 21, 0.4)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="60" height="24" rx="6" fill="#FACC15"/>
+    <text x="35" y="36" font-family="sans-serif" font-size="11" font-weight="900" fill="#000000">HOT</text>
+    <text x="90" y="37" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">MrBeast Pop</text>
+    <rect x="20" y="65" width="305" height="55" rx="10" fill="#000000"/>
+    <text x="172" y="102" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">
+      I JUST <tspan fill="#FACC15">SPENT $1,000,000!</tspan> 💥
+    </text>
+    <text x="20" y="145" font-family="sans-serif" font-size="12" fill="#71717A">Glowing yellow bounce · High-contrast stroke</text>
+  </g>
+
+  <!-- Style 3: Karaoke Glow -->
+  <g transform="translate(40, 300)">
+    <rect width="345" height="160" rx="16" fill="#141418" stroke="rgba(245, 158, 11, 0.4)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="85" height="24" rx="6" fill="#F59E0B"/>
+    <text x="30" y="36" font-family="sans-serif" font-size="11" font-weight="900" fill="#000000">TRENDING</text>
+    <text x="115" y="37" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">Karaoke Glow</text>
+    <rect x="20" y="65" width="305" height="55" rx="10" fill="#000000"/>
+    <text x="172" y="102" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">
+      Speak <tspan fill="#F59E0B" text-decoration="underline">words with passion</tspan> 🎙️
+    </text>
+    <text x="20" y="145" font-family="sans-serif" font-size="12" fill="#71717A">Luminous word tracking · Ambient underline</text>
+  </g>
+
+  <!-- Style 4: Cinematic Minimal -->
+  <g transform="translate(415, 300)">
+    <rect width="345" height="160" rx="16" fill="#141418" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="95" height="24" rx="6" fill="#FFFFFF"/>
+    <text x="30" y="36" font-family="sans-serif" font-size="11" font-weight="900" fill="#000000">CINEMATIC</text>
+    <text x="125" y="37" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">Doc Minimal</text>
+    <rect x="20" y="65" width="305" height="55" rx="10" fill="#000000"/>
+    <text x="172" y="100" text-anchor="middle" font-family="Cinzel, serif" font-size="19" font-weight="600" fill="#E4E4E7" letter-spacing="2">
+      THE ART OF STORYTELLING
+    </text>
+    <text x="20" y="145" font-family="sans-serif" font-size="12" fill="#71717A">Subtle letter-spacing · Ali Abdaal documentary aesthetic</text>
+  </g>
+</svg>

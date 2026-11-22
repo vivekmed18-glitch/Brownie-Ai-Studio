@@ -188,7 +188,33 @@ export const StylePicker: React.FC<StylePickerProps> = ({
           <Sliders className="h-3.5 w-3.5 text-brownie-400" /> Fine-Tune Active Style
         </h4>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div>
+            <label className="text-white/50 text-[10px] font-mono font-medium block mb-1">
+              Font Family
+            </label>
+            <select
+              value={currentStyle.fontFamily}
+              onChange={(e) => onUpdateStyleParams({ fontFamily: e.target.value })}
+              className="w-full bg-black/60 border border-white/10 rounded px-2 py-1 text-xs text-white outline-none focus:border-brownie-500 font-sans"
+            >
+              <option value="Impact, Montserrat, sans-serif">Impact (Bold Viral)</option>
+              <option value="Montserrat, sans-serif">Montserrat (Creator Pop)</option>
+              <option value="Black Han Sans, sans-serif">Black Han Sans (Massive Block)</option>
+              <option value="Bangers, cursive">Bangers (Comic / Action)</option>
+              <option value="Permanent Marker, cursive">Permanent Marker (Graffiti)</option>
+              <option value="Anton, sans-serif">Anton (Ultra Condensed)</option>
+              <option value="Oswald, sans-serif">Oswald (Bold Condensed)</option>
+              <option value="Poppins, sans-serif">Poppins (Modern Rounded)</option>
+              <option value="Space Grotesk, sans-serif">Space Grotesk (Tech / Cyber)</option>
+              <option value="Playfair Display, serif">Playfair Display (Luxury Serif)</option>
+              <option value="Righteous, cursive">Righteous (Neon / Synthwave)</option>
+              <option value="Cinzel, serif">Cinzel (Cinematic / Epic)</option>
+              <option value="Rubik Glitch, cursive">Rubik Glitch (Glitch FX)</option>
+              <option value="Inter, sans-serif">Inter (Clean Minimal)</option>
+            </select>
+          </div>
+
           <div>
             <label className="text-white/50 text-[10px] font-mono font-medium block mb-1">
               Font Size ({currentStyle.fontSize}px)
@@ -235,7 +261,7 @@ export const StylePicker: React.FC<StylePickerProps> = ({
             <label className="text-white/70 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
-                checked={!!currentStyle.showEmoji}
+                checked={currentStyle.showEmoji !== false}
                 onChange={(e) => onUpdateStyleParams({ showEmoji: e.target.checked })}
                 className="accent-brownie-500 h-3.5 w-3.5 rounded cursor-pointer"
               />

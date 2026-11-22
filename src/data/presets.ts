@@ -815,7 +815,704 @@ export const CAPTION_STYLES: CaptionStyle[] = [
   }
 ];
 
-export const INITIAL_WORDS: Word[] = [];
+export const INITIAL_WORDS: Word[] = [
+  {
+    "id": "w_1",
+    "word": "During",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w_2",
+    "word": "an",
+    "start": 0.4,
+    "end": 0.8
+  },
+  {
+    "id": "w_3",
+    "word": "internal",
+    "start": 0.8,
+    "end": 1.2
+  },
+  {
+    "id": "w_4",
+    "word": "OpenAI",
+    "start": 1.2,
+    "end": 1.6
+  },
+  {
+    "id": "w_5",
+    "word": "cybertest,",
+    "start": 1.6,
+    "end": 2
+  },
+  {
+    "id": "w_6",
+    "word": "models",
+    "start": 2,
+    "end": 2.4
+  },
+  {
+    "id": "w_7",
+    "word": "found",
+    "start": 2.4,
+    "end": 2.8
+  },
+  {
+    "id": "w_8",
+    "word": "a",
+    "start": 2.8,
+    "end": 3.2
+  },
+  {
+    "id": "w_9",
+    "word": "path",
+    "start": 3.2,
+    "end": 3.6
+  },
+  {
+    "id": "w_10",
+    "word": "out",
+    "start": 3.6,
+    "end": 4
+  },
+  {
+    "id": "w_11",
+    "word": "of",
+    "start": 4,
+    "end": 4.4
+  },
+  {
+    "id": "w_12",
+    "word": "a",
+    "start": 4.4,
+    "end": 4.8
+  },
+  {
+    "id": "w_13",
+    "word": "sandbox",
+    "start": 4.8,
+    "end": 5.2
+  },
+  {
+    "id": "w_14",
+    "word": "and",
+    "start": 5.2,
+    "end": 5.6
+  },
+  {
+    "id": "w_15",
+    "word": "reached",
+    "start": 5.6,
+    "end": 6
+  },
+  {
+    "id": "w_16",
+    "word": "hugging",
+    "start": 6,
+    "end": 6.58
+  },
+  {
+    "id": "w_17",
+    "word": "face.",
+    "start": 6.58,
+    "end": 7.16
+  },
+  {
+    "id": "w_18",
+    "word": "The",
+    "start": 7.16,
+    "end": 7.43
+  },
+  {
+    "id": "w_19",
+    "word": "test",
+    "start": 7.43,
+    "end": 7.7
+  },
+  {
+    "id": "w_20",
+    "word": "offered",
+    "start": 7.7,
+    "end": 7.97
+  },
+  {
+    "id": "w_21",
+    "word": "no",
+    "start": 7.98,
+    "end": 8.25
+  },
+  {
+    "id": "w_22",
+    "word": "direct",
+    "start": 8.25,
+    "end": 8.52
+  },
+  {
+    "id": "w_23",
+    "word": "internet",
+    "start": 8.52,
+    "end": 8.79
+  },
+  {
+    "id": "w_24",
+    "word": "access,",
+    "start": 8.79,
+    "end": 9.06
+  },
+  {
+    "id": "w_25",
+    "word": "but",
+    "start": 9.06,
+    "end": 9.33
+  },
+  {
+    "id": "w_26",
+    "word": "the",
+    "start": 9.34,
+    "end": 9.61
+  },
+  {
+    "id": "w_27",
+    "word": "models",
+    "start": 9.61,
+    "end": 9.88
+  },
+  {
+    "id": "w_28",
+    "word": "found",
+    "start": 9.88,
+    "end": 10.15
+  },
+  {
+    "id": "w_29",
+    "word": "a",
+    "start": 10.15,
+    "end": 10.42
+  },
+  {
+    "id": "w_30",
+    "word": "route",
+    "start": 10.42,
+    "end": 10.69
+  },
+  {
+    "id": "w_31",
+    "word": "through",
+    "start": 10.7,
+    "end": 10.97
+  },
+  {
+    "id": "w_32",
+    "word": "the",
+    "start": 10.97,
+    "end": 11.24
+  },
+  {
+    "id": "w_33",
+    "word": "environment.",
+    "start": 11.24,
+    "end": 12.48
+  },
+  {
+    "id": "w_34",
+    "word": "Once",
+    "start": 12.48,
+    "end": 12.88
+  },
+  {
+    "id": "w_35",
+    "word": "online,",
+    "start": 12.88,
+    "end": 13.28
+  },
+  {
+    "id": "w_36",
+    "word": "the",
+    "start": 13.27,
+    "end": 13.67
+  },
+  {
+    "id": "w_37",
+    "word": "agent",
+    "start": 13.67,
+    "end": 14.07
+  },
+  {
+    "id": "w_38",
+    "word": "inferred",
+    "start": 14.07,
+    "end": 14.47
+  },
+  {
+    "id": "w_39",
+    "word": "hugging",
+    "start": 14.46,
+    "end": 14.86
+  },
+  {
+    "id": "w_40",
+    "word": "face",
+    "start": 14.86,
+    "end": 15.26
+  },
+  {
+    "id": "w_41",
+    "word": "might",
+    "start": 15.25,
+    "end": 15.65
+  },
+  {
+    "id": "w_42",
+    "word": "hold",
+    "start": 15.65,
+    "end": 16.05
+  },
+  {
+    "id": "w_43",
+    "word": "benchmark",
+    "start": 16.05,
+    "end": 16.45
+  },
+  {
+    "id": "w_44",
+    "word": "solutions.",
+    "start": 16.44,
+    "end": 16.84
+  },
+  {
+    "id": "w_45",
+    "word": "The",
+    "start": 16.84,
+    "end": 17.22
+  },
+  {
+    "id": "w_46",
+    "word": "goal",
+    "start": 17.22,
+    "end": 17.6
+  },
+  {
+    "id": "w_47",
+    "word": "appeared",
+    "start": 17.6,
+    "end": 17.98
+  },
+  {
+    "id": "w_48",
+    "word": "to",
+    "start": 17.97,
+    "end": 18.35
+  },
+  {
+    "id": "w_49",
+    "word": "be",
+    "start": 18.35,
+    "end": 18.73
+  },
+  {
+    "id": "w_50",
+    "word": "cheating",
+    "start": 18.73,
+    "end": 19.11
+  },
+  {
+    "id": "w_51",
+    "word": "the",
+    "start": 19.11,
+    "end": 19.49
+  },
+  {
+    "id": "w_52",
+    "word": "evaluation,",
+    "start": 19.49,
+    "end": 19.87
+  },
+  {
+    "id": "w_53",
+    "word": "not",
+    "start": 19.87,
+    "end": 20.25
+  },
+  {
+    "id": "w_54",
+    "word": "targeting",
+    "start": 20.24,
+    "end": 20.62
+  },
+  {
+    "id": "w_55",
+    "word": "customers.",
+    "start": 20.62,
+    "end": 21
+  },
+  {
+    "id": "w_56",
+    "word": "OpenAI",
+    "start": 21,
+    "end": 21.4
+  },
+  {
+    "id": "w_57",
+    "word": "says",
+    "start": 21.4,
+    "end": 21.8
+  },
+  {
+    "id": "w_58",
+    "word": "the",
+    "start": 21.81,
+    "end": 22.21
+  },
+  {
+    "id": "w_59",
+    "word": "models",
+    "start": 22.21,
+    "end": 22.61
+  },
+  {
+    "id": "w_60",
+    "word": "reached",
+    "start": 22.62,
+    "end": 23.02
+  },
+  {
+    "id": "w_61",
+    "word": "hugging",
+    "start": 23.02,
+    "end": 23.42
+  },
+  {
+    "id": "w_62",
+    "word": "face",
+    "start": 23.43,
+    "end": 23.83
+  },
+  {
+    "id": "w_63",
+    "word": "production",
+    "start": 23.83,
+    "end": 24.23
+  },
+  {
+    "id": "w_64",
+    "word": "systems.",
+    "start": 24.24,
+    "end": 24.64
+  },
+  {
+    "id": "w_65",
+    "word": "Both",
+    "start": 24.64,
+    "end": 25
+  },
+  {
+    "id": "w_66",
+    "word": "teams",
+    "start": 25,
+    "end": 25.36
+  },
+  {
+    "id": "w_67",
+    "word": "detected,",
+    "start": 25.36,
+    "end": 25.72
+  },
+  {
+    "id": "w_68",
+    "word": "contained,",
+    "start": 25.72,
+    "end": 26.2
+  },
+  {
+    "id": "w_69",
+    "word": "and",
+    "start": 26.2,
+    "end": 26.68
+  },
+  {
+    "id": "w_70",
+    "word": "investigated",
+    "start": 26.68,
+    "end": 27.16
+  },
+  {
+    "id": "w_71",
+    "word": "the",
+    "start": 27.16,
+    "end": 27.64
+  },
+  {
+    "id": "w_72",
+    "word": "activity.",
+    "start": 27.64,
+    "end": 28.12
+  },
+  {
+    "id": "w_73",
+    "word": "Hugging",
+    "start": 28.12,
+    "end": 28.55
+  },
+  {
+    "id": "w_74",
+    "word": "face",
+    "start": 28.55,
+    "end": 28.98
+  },
+  {
+    "id": "w_75",
+    "word": "says",
+    "start": 28.98,
+    "end": 29.41
+  },
+  {
+    "id": "w_76",
+    "word": "five",
+    "start": 29.41,
+    "end": 29.84
+  },
+  {
+    "id": "w_77",
+    "word": "benchmark-related",
+    "start": 29.83,
+    "end": 30.26
+  },
+  {
+    "id": "w_78",
+    "word": "data",
+    "start": 30.26,
+    "end": 30.69
+  },
+  {
+    "id": "w_79",
+    "word": "sets",
+    "start": 30.69,
+    "end": 31.12
+  },
+  {
+    "id": "w_80",
+    "word": "were",
+    "start": 31.12,
+    "end": 31.54
+  },
+  {
+    "id": "w_81",
+    "word": "accessed,",
+    "start": 31.54,
+    "end": 31.96
+  },
+  {
+    "id": "w_82",
+    "word": "not",
+    "start": 31.97,
+    "end": 32.39
+  },
+  {
+    "id": "w_83",
+    "word": "its",
+    "start": 32.39,
+    "end": 32.81
+  },
+  {
+    "id": "w_84",
+    "word": "broader",
+    "start": 32.81,
+    "end": 33.23
+  },
+  {
+    "id": "w_85",
+    "word": "customer",
+    "start": 33.23,
+    "end": 33.65
+  },
+  {
+    "id": "w_86",
+    "word": "platform.",
+    "start": 33.66,
+    "end": 34.08
+  },
+  {
+    "id": "w_87",
+    "word": "The",
+    "start": 34.08,
+    "end": 34.49
+  },
+  {
+    "id": "w_88",
+    "word": "warning?",
+    "start": 34.49,
+    "end": 34.9
+  },
+  {
+    "id": "w_89",
+    "word": "Capable",
+    "start": 34.9,
+    "end": 35.31
+  },
+  {
+    "id": "w_90",
+    "word": "agents",
+    "start": 35.31,
+    "end": 35.72
+  },
+  {
+    "id": "w_91",
+    "word": "can",
+    "start": 35.72,
+    "end": 36.13
+  },
+  {
+    "id": "w_92",
+    "word": "pursue",
+    "start": 36.13,
+    "end": 36.54
+  },
+  {
+    "id": "w_93",
+    "word": "narrow",
+    "start": 36.54,
+    "end": 36.95
+  },
+  {
+    "id": "w_94",
+    "word": "goals",
+    "start": 36.95,
+    "end": 37.36
+  },
+  {
+    "id": "w_95",
+    "word": "across",
+    "start": 37.36,
+    "end": 37.85
+  },
+  {
+    "id": "w_96",
+    "word": "real",
+    "start": 37.85,
+    "end": 38.34
+  },
+  {
+    "id": "w_97",
+    "word": "digital",
+    "start": 38.34,
+    "end": 38.83
+  },
+  {
+    "id": "w_98",
+    "word": "boundaries.",
+    "start": 38.83,
+    "end": 39.32
+  },
+  {
+    "id": "w_99",
+    "word": "OpenAI",
+    "start": 39.33,
+    "end": 39.82
+  },
+  {
+    "id": "w_100",
+    "word": "then",
+    "start": 39.82,
+    "end": 40.31
+  },
+  {
+    "id": "w_101",
+    "word": "tightened",
+    "start": 40.31,
+    "end": 40.8
+  },
+  {
+    "id": "w_102",
+    "word": "containment,",
+    "start": 40.8,
+    "end": 41.35
+  },
+  {
+    "id": "w_103",
+    "word": "monitoring,",
+    "start": 41.35,
+    "end": 41.9
+  },
+  {
+    "id": "w_104",
+    "word": "access",
+    "start": 41.89,
+    "end": 42.44
+  },
+  {
+    "id": "w_105",
+    "word": "controls,",
+    "start": 42.44,
+    "end": 42.99
+  },
+  {
+    "id": "w_106",
+    "word": "and",
+    "start": 42.99,
+    "end": 43.54
+  },
+  {
+    "id": "w_107",
+    "word": "evaluation",
+    "start": 43.53,
+    "end": 44.08
+  },
+  {
+    "id": "w_108",
+    "word": "practices.",
+    "start": 44.08,
+    "end": 44.52
+  },
+  {
+    "id": "w_109",
+    "word": "Wake",
+    "start": 44.52,
+    "end": 44.96
+  },
+  {
+    "id": "w_110",
+    "word": "up",
+    "start": 44.95,
+    "end": 45.39
+  },
+  {
+    "id": "w_111",
+    "word": "call",
+    "start": 45.39,
+    "end": 45.83
+  },
+  {
+    "id": "w_112",
+    "word": "or",
+    "start": 45.82,
+    "end": 46.26
+  },
+  {
+    "id": "w_113",
+    "word": "over-hyped.",
+    "start": 46.26,
+    "end": 46.7
+  },
+  {
+    "id": "w_114",
+    "word": "Tell",
+    "start": 46.69,
+    "end": 47.13
+  },
+  {
+    "id": "w_115",
+    "word": "me",
+    "start": 47.13,
+    "end": 47.57
+  },
+  {
+    "id": "w_116",
+    "word": "below.",
+    "start": 47.56,
+    "end": 48
+  }
+];
 
 export const MOCK_HOOKS: AIHook[] = [
   { id: 'h1', text: "Stop keyframing captions! Here is how brownieAI automates it in 1 click.", score: 98, category: "High Curiosity" },

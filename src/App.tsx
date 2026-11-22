@@ -44,7 +44,10 @@ export const App: React.FC = () => {
   });
 
   const [activeTab, setActiveTab] = useState<'editor' | 'thumbnails' | 'tools' | 'youtube'>('editor');
-  const [videoUrl, setVideoUrl] = useState<string | null>('/download_test.mp4');
+  const [videoUrl, setVideoUrl] = useState<string | null>(() => {
+    const base = (import.meta as any).env?.BASE_URL;
+    return base ? `${base.replace(/\/$/, '')}/download_test.mp4` : './download_test.mp4';
+  });
   const [editorSidebarTab, setEditorSidebarTab] = useState<'transcript' | 'styles'>('transcript');
   const [words, setWords] = useState<Word[]>(INITIAL_WORDS);
   const [currentStyle, setCurrentStyle] = useState<CaptionStyle>(CAPTION_STYLES[0]);
@@ -278,7 +281,8 @@ export const App: React.FC = () => {
   };
 
   const handleUseDemo = () => {
-    setVideoUrl('/download_test.mp4');
+    const base = (import.meta as any).env?.BASE_URL;
+    setVideoUrl(base ? `${base.replace(/\/$/, '')}/download_test.mp4` : './download_test.mp4');
     setWordsWithHistory(INITIAL_WORDS);
     setCurrentTime(0);
     setActiveTab('editor');

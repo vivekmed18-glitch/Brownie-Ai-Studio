@@ -14,6 +14,7 @@ import { updateSeoForRoute } from './services/seoManager';
 import { aiTranscriber } from './services/aiTranscriber';
 import { trimAndExportVideoClip } from './services/videoCutter';
 import { exportBurnedInVideo } from './services/videoExporter';
+import { ExportProgressModal } from './components/ExportProgressModal';
 import { createHistory, pushState, undo, redo, canUndo, canRedo, saveProjectState, loadProjectState } from './services/historyManager';
 import { getActiveTheme, applyTheme } from './utils/theme';
 import confetti from 'canvas-confetti';
@@ -56,6 +57,22 @@ export const App: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [aspectRatio, setAspectRatio] = useState<'9:16' | '1:1' | '16:9'>('9:16');
   const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [exportModalState, setExportModalState] = useState<{
+    isOpen: boolean;
+    status: 'rendering' | 'completed' | 'error';
+    progress: number;
+    fileName?: string;
+    downloadUrl?: string | null;
+    errorMessage?: string;
+  }>({
+    isOpen: false,
+    status: 'rendering',
+    progress: 0,
+    fileName: '',
+    downloadUrl: null,
+    errorMessage: '',
+  });
+  const exportAbortControllerRef = useRef<AbortController | null>(null);
   const [trimRange, setTrimRange] = useState<{ start: number; end: number }>({ start: 0, end: 10 });
   const [autoTranscribeTrigger, setAutoTranscribeTrigger] = useState<number>(0);
   const stageRefs = useRef<{ video: HTMLVideoElement | null; canvas: HTMLCanvasElement | null }>({ video: null, canvas: null });
@@ -431,26 +448,96 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       return;
     }
 
+    const abortController = new AbortController();
+    exportAbortControllerRef.current = abortController;
+
+    setExportModalState({
+      isOpen: true,
+      status: 'rendering',
+      progress: 0,
+      fileName: '',
+      downloadUrl: null,
+      errorMessage: '',
+    });
     setIsExporting(true);
+
     try {
-      await exportBurnedInVideo({
+      const endTime = videoDuration > 0 ? videoDuration : (stageRefs.current.video.duration || 10);
+      const result = await exportBurnedInVideo({
         videoElement: stageRefs.current.video,
         captionCanvas: stageRefs.current.canvas,
         aspectRatio,
         startTime: 0,
-        endTime: videoDuration > 0 ? videoDuration : 10,
+        endTime,
+        signal: abortController.signal,
         onProgress: (p) => {
-          if (p >= 100) {
-            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
-          }
+          setExportModalState(prev => ({ ...prev, progress: p }));
         }
       });
+
+      const downloadUrl = URL.createObjectURL(result.blob);
+
+      // Trigger automatic browser file download
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = result.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+
+      setExportModalState({
+        isOpen: true,
+        status: 'completed',
+        progress: 100,
+        fileName: result.fileName,
+        downloadUrl,
+      });
     } catch (err: any) {
+      if (abortController.signal.aborted) {
+        setExportModalState(prev => ({ ...prev, isOpen: false }));
+        return;
+      }
       console.error('Video export error:', err);
-      alert(`Export note: ${err?.message || 'Video export completed with standard stream fallback.'}`);
+      setExportModalState({
+        isOpen: true,
+        status: 'error',
+        progress: 0,
+        errorMessage: err?.message || 'Video export encountered an issue during compositing.',
+      });
     } finally {
       setIsExporting(false);
+      exportAbortControllerRef.current = null;
     }
+  };
+
+  const handleCancelExport = () => {
+    if (exportAbortControllerRef.current) {
+      exportAbortControllerRef.current.abort();
+    }
+    setIsExporting(false);
+    setExportModalState(prev => ({ ...prev, isOpen: false }));
+  };
+
+  const handleDownloadAgain = () => {
+    if (exportModalState.downloadUrl && exportModalState.fileName) {
+      const a = document.createElement('a');
+      a.href = exportModalState.downloadUrl;
+      a.download = exportModalState.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      confetti({ particleCount: 100, spread: 60, origin: { y: 0.6 } });
+    }
+  };
+
+  const handleCloseExportModal = () => {
+    if (exportModalState.status === 'rendering') {
+      handleCancelExport();
+      return;
+    }
+    setExportModalState(prev => ({ ...prev, isOpen: false }));
   };
 
   const handleTrimVideo = async (start: number, end: number) => {
@@ -801,6 +888,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           </div>
         </div>
       </footer>
+
+      {/* Burned-in Video Export Progress & Complete Modal */}
+      <ExportProgressModal
+        isOpen={exportModalState.isOpen}
+        status={exportModalState.status}
+        progress={exportModalState.progress}
+        fileName={exportModalState.fileName}
+        downloadUrl={exportModalState.downloadUrl}
+        errorMessage={exportModalState.errorMessage}
+        onClose={handleCloseExportModal}
+        onCancel={handleCancelExport}
+        onDownloadAgain={handleDownloadAgain}
+      />
     </div>
   );
 };

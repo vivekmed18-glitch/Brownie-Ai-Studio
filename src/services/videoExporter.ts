@@ -74,6 +74,7 @@ export interface CompositeExportOptions {
   aspectRatio: '9:16' | '1:1' | '16:9';
   useSmartBlur?: boolean;
   onProgress?: (progressPct: number) => void;
+  signal?: AbortSignal;
 }
 
 // WeakMap cache for MediaElementSourceNode to avoid browser InvalidStateError on repeated exports
@@ -98,10 +99,15 @@ function getOrCreateAudioSource(videoElement: HTMLMediaElement): { audioCtx: Aud
 export async function exportBurnedInVideo(
   options: CompositeExportOptions
 ): Promise<{ blob: Blob; fileName: string }> {
-  const { videoElement, captionCanvas, startTime, endTime, aspectRatio, onProgress } = options;
+  const { videoElement, captionCanvas, startTime, endTime, aspectRatio, onProgress, signal } = options;
 
   return new Promise((resolve, reject) => {
     try {
+      if (signal?.aborted) {
+        reject(new Error('Export was cancelled by user.'));
+        return;
+      }
+
       const dimensions = calculateExportDimensions(aspectRatio, 1080);
       const compositeCanvas = document.createElement('canvas');
       compositeCanvas.width = dimensions.width;
@@ -112,78 +118,155 @@ export async function exportBurnedInVideo(
         throw new Error('Could not initialize 2D composite export context');
       }
 
-      // Seek video to startTime
-      videoElement.currentTime = startTime;
+      let isCleanedUp = false;
+      let animFrameId: number | null = null;
+      let mediaRecorder: MediaRecorder | null = null;
+      let stream: MediaStream | null = null;
 
-      videoElement.onseeked = () => {
-        const stream = compositeCanvas.captureStream(30);
-
-        // Mix in video audio if available with memoized source node
-        try {
-          const { audioCtx, source } = getOrCreateAudioSource(videoElement);
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-          const dest = audioCtx.createMediaStreamDestination();
-          source.connect(dest);
-          source.connect(audioCtx.destination);
-
-          dest.stream.getAudioTracks().forEach(track => {
-            stream.addTrack(track);
-          });
-        } catch (audioErr) {
-          console.warn('Audio mixing notice during export:', audioErr);
+      const cleanup = () => {
+        if (isCleanedUp) return;
+        isCleanedUp = true;
+        if (animFrameId !== null) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
         }
-
-        const mimeType = getOptimalMimeType();
-        let mediaRecorder: MediaRecorder;
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          try {
+            mediaRecorder.stop();
+          } catch {
+            // ignore
+          }
+        }
         try {
-          mediaRecorder = new MediaRecorder(stream, { mimeType });
+          videoElement.pause();
         } catch {
-          mediaRecorder = new MediaRecorder(stream);
+          // ignore
         }
+        videoElement.onseeked = null;
+      };
 
-        const chunks: Blob[] = [];
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
+      if (signal) {
+        signal.addEventListener('abort', () => {
+          cleanup();
+          reject(new Error('Export was cancelled by user.'));
+        });
+      }
 
-        const totalDuration = Math.max(0.5, endTime - startTime);
+      const startRecording = async () => {
+        if (isCleanedUp) return;
 
-        mediaRecorder.onstop = () => {
-          const finalBlob = new Blob(chunks, { type: mimeType });
-          const fileName = generateExportFileName(startTime, endTime, mimeType);
-          resolve({ blob: finalBlob, fileName });
-        };
+        try {
+          stream = compositeCanvas.captureStream(30);
 
-        mediaRecorder.start(100);
-        videoElement.play().catch(reject);
-
-        const renderFrame = () => {
-          if (videoElement.currentTime >= endTime || videoElement.paused) {
-            if (mediaRecorder.state === 'recording') {
-              mediaRecorder.stop();
+          // Mix in video audio if available with memoized source node
+          try {
+            const { audioCtx, source } = getOrCreateAudioSource(videoElement);
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(() => {});
             }
-            videoElement.pause();
-            return;
+            const dest = audioCtx.createMediaStreamDestination();
+            source.connect(dest);
+            source.connect(audioCtx.destination);
+
+            dest.stream.getAudioTracks().forEach(track => {
+              stream?.addTrack(track);
+            });
+          } catch (audioErr) {
+            console.warn('Audio mixing notice during export:', audioErr);
           }
 
-          // 1. Draw video background
-          ctx.drawImage(videoElement, 0, 0, compositeCanvas.width, compositeCanvas.height);
+          const mimeType = getOptimalMimeType();
+          try {
+            mediaRecorder = new MediaRecorder(stream, { mimeType });
+          } catch {
+            mediaRecorder = new MediaRecorder(stream);
+          }
 
-          // 2. Draw caption overlay
-          ctx.drawImage(captionCanvas, 0, 0, compositeCanvas.width, compositeCanvas.height);
+          const chunks: Blob[] = [];
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
 
-          // Update progress
-          const elapsed = videoElement.currentTime - startTime;
-          const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
-          if (onProgress) onProgress(pct);
+          const totalDuration = Math.max(0.5, endTime - startTime);
 
-          requestAnimationFrame(renderFrame);
+          mediaRecorder.onstop = () => {
+            if (animFrameId !== null) {
+              cancelAnimationFrame(animFrameId);
+              animFrameId = null;
+            }
+            const finalBlob = new Blob(chunks, { type: mimeType });
+            const fileName = generateExportFileName(startTime, endTime, mimeType);
+            resolve({ blob: finalBlob, fileName });
+          };
+
+          // Start playing first
+          await videoElement.play();
+
+          if (isCleanedUp) return;
+
+          mediaRecorder.start(100);
+
+          let hasStartedPlaying = false;
+
+          const renderFrame = () => {
+            if (isCleanedUp) return;
+
+            // Wait until video has actually started advancing or playing
+            if (!hasStartedPlaying) {
+              if (!videoElement.paused || videoElement.currentTime > startTime) {
+                hasStartedPlaying = true;
+              }
+            }
+
+            // Check completion conditions
+            if (hasStartedPlaying && (videoElement.currentTime >= endTime || videoElement.ended)) {
+              if (onProgress) onProgress(100);
+              cleanup();
+              return;
+            }
+
+            // 1. Draw video background
+            ctx.drawImage(videoElement, 0, 0, compositeCanvas.width, compositeCanvas.height);
+
+            // 2. Draw caption overlay
+            ctx.drawImage(captionCanvas, 0, 0, compositeCanvas.width, compositeCanvas.height);
+
+            // Update progress
+            const elapsed = Math.max(0, videoElement.currentTime - startTime);
+            const pct = Math.min(99, Math.round((elapsed / totalDuration) * 100));
+            if (onProgress) onProgress(pct);
+
+            animFrameId = requestAnimationFrame(renderFrame);
+          };
+
+          animFrameId = requestAnimationFrame(renderFrame);
+        } catch (err) {
+          cleanup();
+          reject(err);
+        }
+      };
+
+      // Check if seek is needed or if currentTime is already at startTime
+      const isAlreadyAtStart = Math.abs(videoElement.currentTime - startTime) < 0.1;
+      if (isAlreadyAtStart) {
+        startRecording();
+      } else {
+        let seekTimeout: ReturnType<typeof setTimeout> | null = setTimeout(() => {
+          videoElement.onseeked = null;
+          startRecording();
+        }, 500);
+
+        videoElement.onseeked = () => {
+          if (seekTimeout) {
+            clearTimeout(seekTimeout);
+            seekTimeout = null;
+          }
+          videoElement.onseeked = null;
+          startRecording();
         };
 
-        renderFrame();
-      };
+        videoElement.currentTime = startTime;
+      }
     } catch (err) {
       reject(err);
     }

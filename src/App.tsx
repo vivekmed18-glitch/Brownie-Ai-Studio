@@ -462,7 +462,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     setIsExporting(true);
 
     try {
-      const endTime = videoDuration > 0 ? videoDuration : (stageRefs.current.video.duration || 10);
+      const rawDuration = videoDuration > 0 ? videoDuration : (stageRefs.current.video?.duration || 0);
+      const endTime = (Number.isFinite(rawDuration) && rawDuration > 0) ? rawDuration : 10;
       const result = await exportBurnedInVideo({
         videoElement: stageRefs.current.video,
         captionCanvas: stageRefs.current.canvas,
@@ -677,6 +678,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                           onRegisterStageRefs={(refs) => { stageRefs.current = refs; }}
                           onUpdateStylePositionY={(posY) => setCurrentStyle(prev => ({ ...prev, positionY: posY }))}
                           autoTranscribeTrigger={autoTranscribeTrigger}
+                          isExporting={isExporting}
                         />
                       </div>
 

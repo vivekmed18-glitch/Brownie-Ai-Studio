@@ -38,6 +38,7 @@ interface VideoStageProps {
   onRegisterStageRefs?: (refs: { video: HTMLVideoElement | null; canvas: HTMLCanvasElement | null }) => void;
   onUpdateStylePositionY?: (positionY: number) => void;
   autoTranscribeTrigger?: number;
+  isExporting?: boolean;
 }
 
 export const VideoStage: React.FC<VideoStageProps> = ({
@@ -55,7 +56,8 @@ export const VideoStage: React.FC<VideoStageProps> = ({
   onVideoDurationChange,
   onRegisterStageRefs,
   onUpdateStylePositionY,
-  autoTranscribeTrigger
+  autoTranscribeTrigger,
+  isExporting
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -809,6 +811,7 @@ export const VideoStage: React.FC<VideoStageProps> = ({
               onLoadedData={handleLoadedMetadata}
               onTimeUpdate={handleTimeUpdate}
               onEnded={() => {
+                if (isExporting) return;
                 onTimeUpdate(0);
                 if (videoRef.current) videoRef.current.currentTime = 0;
                 if (blurredVideoRef.current) blurredVideoRef.current.currentTime = 0;
@@ -991,7 +994,20 @@ export const VideoStage: React.FC<VideoStageProps> = ({
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse inline-block" />
                   {transcribeStatus || 'Initializing Whisper AI Model...'}
                 </span>
-                <span className="text-white/40 font-mono text-[10px]">In-Browser · Zero Cloud Upload</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-white/40 font-mono text-[10px]">In-Browser · Zero Cloud Upload</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsTranscribing(false);
+                      setTranscribeStatus(null);
+                      setTranscribeError('AI transcription skipped. You can paste your transcript or upload an .srt file anytime.');
+                    }}
+                    className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-rose-500/30 text-zinc-300 hover:text-white transition-colors"
+                  >
+                    Skip / Cancel
+                  </button>
+                </div>
               </div>
               <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-amber-500 to-brownie-400 rounded-full animate-pulse w-3/5" />

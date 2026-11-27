@@ -122,10 +122,16 @@ export async function exportBurnedInVideo(
       let animFrameId: number | null = null;
       let mediaRecorder: MediaRecorder | null = null;
       let stream: MediaStream | null = null;
+      let wallClockTimeout: ReturnType<typeof setTimeout> | null = null;
+      let lastReportedTime = startTime;
 
       const cleanup = () => {
         if (isCleanedUp) return;
         isCleanedUp = true;
+        if (wallClockTimeout) {
+          clearTimeout(wallClockTimeout);
+          wallClockTimeout = null;
+        }
         if (animFrameId !== null) {
           cancelAnimationFrame(animFrameId);
           animFrameId = null;
@@ -189,6 +195,14 @@ export async function exportBurnedInVideo(
 
           const totalDuration = Math.max(0.5, endTime - startTime);
 
+          // Hard ceiling: Export CANNOT exceed totalDuration + 2.0 seconds in real time!
+          const maxWallClockMs = Math.max(3000, Math.ceil((totalDuration + 2.0) * 1000));
+          wallClockTimeout = setTimeout(() => {
+            console.log('Export reached hard wall-clock duration limit. Finalizing video.');
+            if (onProgress) onProgress(100);
+            cleanup();
+          }, maxWallClockMs);
+
           mediaRecorder.onstop = () => {
             if (animFrameId !== null) {
               cancelAnimationFrame(animFrameId);
@@ -218,12 +232,20 @@ export async function exportBurnedInVideo(
               }
             }
 
-            // Check completion conditions
-            if (hasStartedPlaying && (videoElement.currentTime >= endTime || videoElement.ended)) {
+            // Check completion conditions:
+            // 1. Reached end of time slice or near end (within 0.25s)
+            // 2. Video element fired ended
+            // 3. Video looped back to beginning after playing (currentTime dropped significantly)
+            const isNearEnd = videoElement.currentTime >= endTime - 0.25;
+            const hasLooped = hasStartedPlaying && lastReportedTime > startTime + 1.0 && videoElement.currentTime < lastReportedTime - 1.0;
+
+            if (hasStartedPlaying && (isNearEnd || videoElement.ended || hasLooped)) {
               if (onProgress) onProgress(100);
               cleanup();
               return;
             }
+
+            lastReportedTime = videoElement.currentTime;
 
             // 1. Draw video background
             ctx.drawImage(videoElement, 0, 0, compositeCanvas.width, compositeCanvas.height);

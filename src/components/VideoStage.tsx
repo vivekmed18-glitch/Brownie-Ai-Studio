@@ -989,15 +989,15 @@ export const VideoStage: React.FC<VideoStageProps> = ({
               <div className="flex items-center justify-between text-xs">
                 <span className="text-amber-300 font-semibold flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse inline-block" />
-                  {transcribeStatus || 'Initializing...'}
+                  {transcribeStatus || 'Initializing Whisper AI Model...'}
                 </span>
-                <span className="text-white/40 font-mono text-[10px]">In-Browser · Zero API Cost</span>
+                <span className="text-white/40 font-mono text-[10px]">In-Browser · Zero Cloud Upload</span>
               </div>
               <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-amber-500 to-brownie-400 rounded-full animate-pulse w-3/5" />
               </div>
-              <p className="text-[10px] text-white/40">
-                First run downloads ~75MB Whisper model. Subsequent runs use cached model instantly.
+              <p className="text-[10px] text-white/50 leading-relaxed">
+                ℹ️ <strong>First-time setup:</strong> Downloading the ~40MB Whisper AI model directly into your browser cache. Once finished, future video transcriptions are cached and instant!
               </p>
             </div>
           )}

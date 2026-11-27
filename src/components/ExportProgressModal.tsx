@@ -71,10 +71,10 @@ export const ExportProgressModal: React.FC<ExportProgressModalProps> = ({
                 <span className="text-amber-400 font-semibold flex items-center gap-1.5">
                   <Loader2 className="h-3 w-3 animate-spin" />
                   {progress < 15
-                    ? 'Initializing canvas...'
-                    : progress < 90
-                    ? 'Recording composite frames...'
-                    : 'Finalizing MP4 file...'}
+                    ? 'Initializing canvas & audio...'
+                    : progress < 95
+                    ? `Recording frames in real-time (${progress}%)...`
+                    : 'Finalizing MP4 file & packaging...'}
                 </span>
                 <span className="text-white font-bold">{progress}%</span>
               </div>
@@ -87,7 +87,16 @@ export const ExportProgressModal: React.FC<ExportProgressModalProps> = ({
               </div>
             </div>
 
-            <p className="text-[11px] text-zinc-500 pt-1">
+            <div className="rounded-xl bg-white/5 border border-white/5 p-3 text-[11px] text-zinc-400 text-left space-y-1">
+              <div className="flex items-center gap-1.5 text-amber-300 font-semibold text-xs">
+                <span>⏱️ Real-Time 1:1 Rendering Notice</span>
+              </div>
+              <p className="leading-relaxed">
+                To keep your video audio in sync with zero robotic pitch distortion, client-side rendering records at natural 1.0x playback speed (e.g. a 30s video takes ~30 seconds).
+              </p>
+            </div>
+
+            <p className="text-[11px] text-zinc-500 pt-0.5">
               Please keep this browser tab active during recording for optimal frame pacing.
             </p>
 

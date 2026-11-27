@@ -83,10 +83,13 @@ class AITranscriberService {
         progress_callback: (p: any) => {
           if (onProgress && p.status === 'progress') {
             const pct = Math.round((p.progress || 0) * (p.progress > 1 ? 1 : 100));
+            const mbLoaded = p.loaded ? (p.loaded / (1024 * 1024)).toFixed(1) : null;
+            const mbTotal = p.total ? (p.total / (1024 * 1024)).toFixed(1) : null;
+            const sizeStr = mbLoaded && mbTotal ? ` (${mbLoaded}MB / ${mbTotal}MB)` : '';
             onProgress({
               status: 'loading',
               progress: Math.min(99, Math.max(10, pct)),
-              message: `Downloading Whisper AI Model: ${pct}%`
+              message: `Downloading Whisper AI Model${sizeStr} [1st time only]: ${pct}%`
             });
           }
         }

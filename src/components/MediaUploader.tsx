@@ -73,10 +73,10 @@ export const MediaUploader: React.FC<MediaUploaderProps> = ({
           </div>
 
           <h2 className="mt-4 text-lg font-bold text-white">
-            Drop your video clip &amp; subtitle file (.ASS / .SRT) here
+            Drop your video clip here to auto-transcribe captions
           </h2>
           <p className="mt-1 text-xs text-studio-muted">
-            Select video.mp4 and subtitles.ass together — brownieAI will auto-sync them!
+            Upload any video (.mp4, .mov) — BrownieAI will automatically transcribe the spoken audio into captions! You can also pair with an existing .SRT / .ASS file.
           </p>
 
           <div className="mt-4 flex items-center justify-center gap-3 text-xs text-studio-muted">

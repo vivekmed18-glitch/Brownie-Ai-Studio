@@ -37,6 +37,7 @@ interface VideoStageProps {
   onVideoDurationChange?: (duration: number) => void;
   onRegisterStageRefs?: (refs: { video: HTMLVideoElement | null; canvas: HTMLCanvasElement | null }) => void;
   onUpdateStylePositionY?: (positionY: number) => void;
+  autoTranscribeTrigger?: number;
 }
 
 export const VideoStage: React.FC<VideoStageProps> = ({
@@ -53,7 +54,8 @@ export const VideoStage: React.FC<VideoStageProps> = ({
   onExtractVideoTextTracks,
   onVideoDurationChange,
   onRegisterStageRefs,
-  onUpdateStylePositionY
+  onUpdateStylePositionY,
+  autoTranscribeTrigger
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -191,6 +193,13 @@ export const VideoStage: React.FC<VideoStageProps> = ({
       setTranscribeStatus(null);
     }
   };
+
+  // Automatically initiate AI speech recognition when a new video is uploaded with no captions
+  useEffect(() => {
+    if (autoTranscribeTrigger && autoTranscribeTrigger > 0 && videoUrl && words.length === 0 && !isTranscribing) {
+      handleStartBrowserSpeechRecognition();
+    }
+  }, [autoTranscribeTrigger]);
 
   // Synchronize ambient blurred video duplicate with primary video playback
   useEffect(() => {
@@ -933,8 +942,8 @@ export const VideoStage: React.FC<VideoStageProps> = ({
             >
               <Sparkles className={`h-4 w-4 ${isTranscribing ? 'animate-spin' : ''}`} />
               {isTranscribing
-                ? (transcribeStatus || '⚡ Loading Whisper AI Model...')
-                : '⚡ Auto-Generate Captions (AI)'}
+                ? (transcribeStatus || '⚡ Transcribing Video Audio with Whisper AI...')
+                : '⚡ Auto-Generate Captions from Video Audio (AI)'}
             </button>
           ) : (
             <div className="flex items-center justify-between px-2.5 py-1.5 bg-white/[0.03] rounded-lg border border-white/5 text-xs">

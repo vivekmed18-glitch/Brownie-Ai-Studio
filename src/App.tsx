@@ -57,6 +57,7 @@ export const App: React.FC = () => {
   const [aspectRatio, setAspectRatio] = useState<'9:16' | '1:1' | '16:9'>('9:16');
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [trimRange, setTrimRange] = useState<{ start: number; end: number }>({ start: 0, end: 10 });
+  const [autoTranscribeTrigger, setAutoTranscribeTrigger] = useState<number>(0);
   const stageRefs = useRef<{ video: HTMLVideoElement | null; canvas: HTMLCanvasElement | null }>({ video: null, canvas: null });
   const [history, setHistory] = useState(() => createHistory<Word[]>(INITIAL_WORDS));
 
@@ -196,10 +197,14 @@ export const App: React.FC = () => {
   const handleMediaSelect = (file: File) => {
     const url = URL.createObjectURL(file);
     setVideoUrl(url);
+    // 1. Immediately empty out previous/demo captions so they don't linger on a new video
+    setWordsWithHistory([]);
     setCurrentTime(0);
     setIsPlaying(false);
     setActiveTab('editor');
     handleNavigate('studio');
+    // 2. Automatically trigger AI audio transcription on the newly uploaded video
+    setAutoTranscribeTrigger(prev => prev + 1);
   };
 
   const handleUploadSubtitleFile = async (file: File) => {
@@ -584,6 +589,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                           onVideoDurationChange={setVideoDuration}
                           onRegisterStageRefs={(refs) => { stageRefs.current = refs; }}
                           onUpdateStylePositionY={(posY) => setCurrentStyle(prev => ({ ...prev, positionY: posY }))}
+                          autoTranscribeTrigger={autoTranscribeTrigger}
                         />
                       </div>
 

@@ -378,9 +378,9 @@ export const TranscriptEditor: React.FC<TranscriptEditorProps> = ({
           <div className="flex flex-col items-center justify-center p-8 text-center bg-[#0B0C0F] rounded-xl border border-dashed border-white/10 space-y-3">
             <Sparkles className="h-6 w-6 text-brownie-400" />
             <div>
-              <p className="text-xs font-bold text-white">No transcript words loaded</p>
-              <p className="text-[11px] text-white/50 mt-0.5">
-                Click <strong>Paste Script</strong> above to sync your video's spoken words!
+              <p className="text-xs font-bold text-white">No transcript captions loaded</p>
+              <p className="text-[11px] text-white/50 mt-1 max-w-xs leading-relaxed">
+                Captions are generated from your video's audio track. Click the <strong>⚡ Auto-Generate Captions</strong> button below the video, or click <strong>Paste</strong> above to add your script!
               </p>
             </div>
           </div>

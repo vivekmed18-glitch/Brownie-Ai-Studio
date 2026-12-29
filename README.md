@@ -100,3 +100,32 @@ Distributed under the MIT License. See `LICENSE` for more information.
 <p align="center">
   Made with ❤️ by <strong>Vivek Medepalli</strong>
 </p>
+## 🤝 Sponsor / Partner
+
+**BrownieAI Studio is a free, open-source, browser-based AI caption and short-form video editor for creators** — in-browser Whisper transcription (WebGPU/WebAssembly), 20+ animated caption styles including Hormozi and MrBeast presets, word-level transcript editing, viral hook detection, and SRT/ASS/burned-in MP4 export. It runs 100% client-side with zero uploads, no login, and no paywall: creators open the link and start editing.
+
+### Why sponsor BrownieAI Studio?
+
+- **High-intent creator audience** — every user is actively making Reels, Shorts, or TikToks right now.
+- **Export-modal attention** — your brand can appear at the moment a creator finishes and exports their next short, the highest-attention moment in the workflow.
+- **Zero friction** — no login or paywall means nothing stands between a creator and the tool (or your placement).
+- **Modern, credible stack** — React 18, TypeScript, Vite, Tailwind CSS, Transformers.js (Whisper), and Canvas rendering, all running privately in the browser.
+
+### Placements
+
+- Export modal sponsorship
+- YouTube Suite placement (thumbnail concepts, translation, filler cleanup)
+- README and live demo recognition
+
+### Tiers
+
+- **Supporter** — README/demo recognition. Contact for pricing.
+- **Partner** — export modal or YouTube Suite placement. Contact for pricing.
+- **Presenting Sponsor** — combined placements and co-marketing. Contact for pricing.
+
+### Contact
+
+Interested in sponsoring or partnering? Reach out via my [GitHub profile](https://github.com/vivekmed18-glitch) or [LinkedIn](https://www.linkedin.com/in/vivek-kumar-medepalli-66716b56/).
+
+---
+

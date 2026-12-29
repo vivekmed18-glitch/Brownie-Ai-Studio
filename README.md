@@ -102,6 +102,8 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
   
 </p>
+
+
 ## 🤝 Sponsor / Partner
 
 **BrownieAI Studio is a free, open-source, browser-based AI caption and short-form video editor for creators** — in-browser Whisper transcription (WebGPU/WebAssembly), 20+ animated caption styles including Hormozi and MrBeast presets, word-level transcript editing, viral hook detection, and SRT/ASS/burned-in MP4 export. It runs 100% client-side with zero uploads, no login, and no paywall: creators open the link and start editing.
